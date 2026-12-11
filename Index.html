@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080a10" />
+  <title>RIYADH-16 | Official Daily Update</title>
+  <style>
+    :root {
+      --bg:#080a10; --panel:#111827; --panel2:#172338; --gold:#d7b45a;
+      --gold2:#f2d98c; --text:#f4f1e8; --muted:#aab2c2; --line:#293449;
+      --green:#3bc58a; --red:#ff7777;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 50% 0,#18263c 0,#080a10 48%);
+      color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+    a{color:inherit}
+    header{position:sticky;top:0;z-index:10;background:#080a10ed;border-bottom:1px solid var(--line);
+      backdrop-filter:blur(12px)}
+    .nav{max-width:1100px;margin:auto;padding:15px 18px;display:flex;align-items:center;
+      justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{font-family:Georgia,serif;font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:22px}
+    .tag{font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav a{font-size:12px;text-decoration:none;color:#d8deea;padding:9px 11px;border-radius:8px}
+    nav a:hover{background:#1b2940;color:var(--gold2)}
+    .wrap{max-width:1000px;margin:auto;padding:30px 16px 60px}
+    .hero{text-align:center;padding:42px 12px 28px}
+    .eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);font-weight:bold}
+    h1{font-family:Georgia,serif;font-size:clamp(42px,9vw,76px);margin:13px 0;color:#fff}
+    .sub{color:var(--muted);line-height:1.7;max-width:650px;margin:0 auto}
+    .btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(135deg,#a47b2b,#e6ca78);
+      color:#17130a;font-weight:bold;padding:12px 19px;border-radius:10px;text-decoration:none;cursor:pointer}
+    .btn:hover{filter:brightness(1.08)}
+    .btn.secondary{background:#172338;color:var(--text);border-color:#394a65}
+    .btn.danger{background:#381c25;color:#ffd8d8;border-color:#713744}
+    .section{margin-top:25px;background:linear-gradient(145deg,#121b2b,#0e1521);
+      border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 15px 45px #0005}
+    .section h2{font-family:Georgia,serif;margin:0 0 8px;font-size:25px}
+    .section p{color:var(--muted);line-height:1.6}
+    .center{text-align:center}
+    .number{width:150px;height:150px;border-radius:50%;margin:20px auto 12px;display:grid;place-items:center;
+      background:radial-gradient(circle at 35% 25%,#fff0bd,#d9b95f 42%,#8d6523 100%);
+      color:#161108;font-family:Georgia,serif;font-size:54px;font-weight:bold;box-shadow:0 0 35px #d7b45a44}
+    .title-chip{display:inline-block;border:1px solid #80652e;color:var(--gold2);padding:7px 14px;border-radius:30px;
+      font-size:12px;letter-spacing:1px;margin-top:8px}
+    .muted{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:17px}
+    .cell{padding:10px 2px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#0c1421;
+      color:#e8edf7;font-weight:bold;font-size:13px}
+    .cell.current{background:#d7b45a;color:#17130a;border-color:#f2d98c}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;min-width:400px;margin-top:14px}
+    th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+    th{color:var(--gold2);font-size:11px;letter-spacing:1px}
+    .empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed #39465c;border-radius:10px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    label{display:block;color:#dce3ef;font-size:12px;margin:10px 0 6px}
+    input{width:100%;padding:12px;border:1px solid #39465c;border-radius:9px;background:#080f1b;color:white;outline:none}
+    input:focus{border-color:var(--gold)}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+    .status{font-size:13px;margin-top:12px;min-height:18px;color:var(--muted)}
+    .status.ok{color:var(--green)} .status.err{color:var(--red)}
+    .hidden{display:none!important}
+    footer{text-align:center;color:#778196;font-size:11px;padding:28px 10px}
+    @media(max-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+      .form-grid{grid-template-columns:1fr}.section{padding:17px}.hero{padding-top:28px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div><div class="brand">RIYADH-16</div><div class="tag">OFFICIAL DAILY UPDATE</div></div>
+    <nav>
+      <a href="#today">Daily Number</a><a href="#board">1–100 Board</a>
+      <a href="#history">History</a><a href="#admin">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">PRECISION · CLARITY · DAILY UPDATE</div>
+    <h1>RIYADH-16</h1>
+    <p class="sub">One official daily update. Clear information, a simple number board and a transparent record of previous published updates.</p>
+    <p style="margin-top:23px"><a class="btn" href="#today">View Today's Update ↓</a></p>
+  </section>
+
+  <section class="section center" id="today">
+    <div class="eyebrow">OFFICIAL DAILY RESULT</div>
+    <h2>Today's Published Number</h2>
+    <p class="muted">The latest number and title published by the administrator.</p>
+    <div id="todayNumber" class="number">—</div>
+    <div id="todayTitle" class="title-chip">Waiting for today's update</div>
+    <p id="todayDate" class="muted">No update published yet</p>
+    <div id="todayStatus" class="status">Connecting to database…</div>
+  </section>
+
+  <section class="section" id="board">
+    <div class="eyebrow">NUMBER BOARD</div>
+    <h2>1–100 Board</h2>
+    <p>Current published number is highlighted when it is between 1 and 100.</p>
+    <div class="grid" id="numberBoard"></div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="eyebrow">PREVIOUS UPDATES</div>
+    <h2>Published History</h2>
+    <p>Records are loaded from the online database.</p>
+    <div id="historyArea" class="empty">Loading history…</div>
+  </section>
+
+  <section class="section" id="admin">
+    <div class="eyebrow">RESTRICTED · OWNER ACCESS</div>
+    <h2>Admin Control Center</h2>
+    <p>Only the Firebase administrator account authorized by the site owner can publish changes. Public visitors have view-only access.</p>
+
+    <div id="loginPanel">
+      <div class="form-grid">
+        <div><label for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin email"></div>
+        <div><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin password"></div>
+      </div>
+      <div class="actions"><button class="btn" id="loginBtn">Admin Login</button></div>
+      <div id="loginStatus" class="status"></div>
+    </div>
+
+    <div id="adminPanel" class="hidden">
+      <p class="status ok">Admin signed in. You can publish today's update.</p>
+      <div class="form-grid">
+        <div><label for="publishNumber">Daily number (1–100)</label><input id="publishNumber" type="number" min="1" max="100" placeholder="Enter number"></div>
+        <div><label for="publishTitle">Daily title</label><input id="publishTitle" type="text" maxlength="60" placeholder="Enter today's title"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="publishBtn">Publish Update</button>
+        <button class="btn secondary" id="logoutBtn">Logout</button>
+      </div>
+      <div id="publishStatus" class="status"></div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> RIYADH-16 · Official Daily Number Display</footer>
+
+<script type="module">
+  /*
+    SETUP REQUIRED:
+    1) Create a Firebase project and enable Authentication > Email/Password.
+    2) Create a Firestore database.
+    3) Paste your Firebase web config below.
+    4) Create your admin account in Firebase Authentication.
+    5) Replace ADMIN_EMAIL with that exact admin email.
+    6) Apply the Firestore Security Rules supplied separately with this code.
+    Do not put service-account keys or private secrets in this file.
+  */
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  import {
+    getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, collection, addDoc,
+    query, orderBy, limit, getDocs, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+    authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "PASTE_YOUR_PROJECT_ID",
+    storageBucket: "PASTE_YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "PASTE_YOUR_SENDER_ID",
+    appId: "PASTE_YOUR_APP_ID"
+  };
+
+  // Use the exact email address of the admin account created in Firebase Authentication.
+  const ADMIN_EMAIL = "CHANGE_TO_YOUR_ADMIN_EMAIL";
+
+  const $ = (id) => document.getElementById(id);
+  $("year").textContent = new Date().getFullYear();
+
+  const board = $("numberBoard");
+  for (let n = 1; n <= 100; n++) {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    cell.textContent = String(n).padStart(2, "0");
+    cell.id = `board-${n}`;
+    board.appendChild(cell);
+  }
+
+  let auth, db, firebaseReady = false;
+  const configReady = !Object.values(firebaseConfig).some(v => String(v).startsWith("PASTE_"));
+
+  function setStatus(id, message, type="") {
+    const el = $(id); el.textContent = message; el.className = `status ${type}`;
+  }
+
+  function safeDate(value) {
+    if (!value) return "Date not available";
+    const d = value.toDate ? value.toDate() : new Date(value);
+    return Number.isNaN(d.getTime()) ? "Date not available" :
+      d.toLocaleString("en-IN", { dateStyle:"medium", timeStyle:"short" });
+  }
+
+  function showCurrent(data) {
+    const n = Number(data?.number);
+    $("todayNumber").textContent = Number.isInteger(n) ? String(n).padStart(2,"0") : "—";
+    $("todayTitle").textContent = data?.title || "Waiting for today's update";
+    $("todayDate").textContent = data?.updatedAt ? `Last updated: ${safeDate(data.updatedAt)}` : "No update published yet";
+    document.querySelectorAll(".cell").forEach(el => el.classList.remove("current"));
+    if (Number.isInteger(n) && n >= 1 && n <= 100) $(`board-${n}`).classList.add("current");
+  }
+
+  async function loadHistory() {
+    const area = $("historyArea");
+    try {
+      const q = query(collection(db, "history"), orderBy("createdAt", "desc"), limit(100));
+      const snap = await getDocs(q);
+      if (snap.empty) { area.className = "empty"; area.textContent = "No previous updates have been published."; return; }
+      const table = document.createElement("div"); table.className = "table-wrap";
+      const t = document.createElement("table");
+      t.innerHTML = "<thead><tr><th>DATE</th><th>NUMBER</th><th>TITLE</th></tr></thead>";
+      const tbody = document.createElement("tbody");
+      snap.forEach(item => {
+        const d = item.data(), tr = document.createElement("tr");
+        [safeDate(d.createdAt), String(d.number ?? "—").padStart(2,"0"), d.title || "—"].forEach(value => {
+          const td = document.createElement("td"); td.textContent = value; tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      t.appendChild(tbody); table.appendChild(t); area.className = ""; area.replaceChildren(table);
+    } catch (err) {
+      area.className = "empty";
+      area.textContent = "History could not load. Check Firestore setup and security rules.";
+      console.error(err);
+    }
+  }
+
+  async function loadCurrent() {
+    try {
+      const snap = await getDoc(doc(db, "site", "current"));
+      if (snap.exists()) showCurrent(snap.data());
+      else showCurrent(null);
+      setStatus("todayStatus", "Live database connected.", "ok");
+    } catch (err) {
+      setStatus("todayStatus", "Could not load live update. Check Firebase setup.", "err");
+      console.error(err);
+    }
+  }
+
+  function setAdminUI(user) {
+    const allowed = !!user && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    $("loginPanel").classList.toggle("hidden", allowed);
+    $("adminPanel").classList.toggle("hidden", !allowed);
+    if (user && !allowed) signOut(auth);
+  }
+
+  if (!configReady || ADMIN_EMAIL.includes("CHANGE_TO_")) {
+    setStatus("todayStatus", "Setup needed: add Firebase config and admin email in index.html.", "err");
+    $("historyArea").textContent = "Connect Firebase to load saved history.";
+    setStatus("loginStatus", "Firebase setup is required before admin login can work.", "err");
+  } else {
+    try {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      firebaseReady = true;
+      onAuthStateChanged(auth, setAdminUI);
+      await loadCurrent();
+      await loadHistory();
+    } catch (err) {
+      setStatus("todayStatus", "Firebase could not start. Check your configuration.", "err");
+      console.error(err);
+    }
+  }
+
+  $("loginBtn").addEventListener("click", async () => {
+    if (!firebaseReady) return setStatus("loginStatus", "Firebase setup is not complete.", "err");
+    const email = $("adminEmail").value.trim();
+    const password = $("adminPassword").value;
+    if (!email || !password) return setStatus("loginStatus", "Enter admin email and password.", "err");
+    if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return setStatus("loginStatus", "This account is not the authorized admin.", "err");
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      setStatus("loginStatus", "Login successful.", "ok");
+    } catch (err) {
+      setStatus("loginStatus", "Login failed. Check email/password or Firebase Authentication setup.", "err");
+    }
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    if (auth) await signOut(auth);
+  });
+
+  $("publishBtn").addEventListener("click", async () => {
+    const n = Number($("publishNumber").value);
+    const title = $("publishTitle").value.trim();
+    const user = auth?.currentUser;
+    if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      return setStatus("publishStatus", "Admin login required.", "err");
+    }
+    if (!Number.isInteger(n) || n < 1 || n > 100) return setStatus("publishStatus", "Number must be between 1 and 100.", "err");
+    if (!title) return setStatus("publishStatus", "Please enter a daily title.", "err");
+    try {
+      const payload = { number:n, title, updatedAt:serverTimestamp(), updatedBy:user.email };
+      await setDoc(doc(db, "site", "current"), payload);
+      await addDoc(collection(db, "history"), { number:n, title, createdAt:serverTimestamp(), createdBy:user.email });
+      $("publishNumber").value = ""; $("publishTitle").value = "";
+      setStatus("publishStatus", "Update published and history saved.", "ok");
+      await loadCurrent(); await loadHistory();
+    } catch (err) {
+      setStatus("publishStatus", "Publish failed. Check Firestore security rules.", "err");
+      console.error(err);
+    }
+  });
+</script>
+</body>
+</html>
